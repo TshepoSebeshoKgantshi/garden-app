@@ -1,32 +1,33 @@
-# Hardcoded values for the season and plant type
-season = input("Enter the season: ").strip().lower()
-plant_type = input("Enter the plant type: ").strip().lower()
+def get_season_advice(season):
+    """Return gardening advice for the selected season."""
+    if season == "summer":
+        return "Water your plants regularly and provide some shade."
+    if season == "winter":
+        return "Protect your plants from frost with covers."
+    return "No advice for this season."
 
 
-# Variable to hold gardening advice
-advice = ""
+def get_plant_advice(plant_type):
+    """Return gardening advice for the selected plant type."""
+    if plant_type == "flower":
+        return "Use fertiliser to encourage blooms."
+    if plant_type == "vegetable":
+        return "Keep an eye out for pests!"
+    return "No advice for this type of plant."
 
-# Determine advice based on the season
-if season == "summer":
-    advice += "Water your plants regularly and provide some shade.\n"
-elif season == "winter":
-    advice += "Protect your plants from frost with covers.\n"
-else:
-    advice += "No advice for this season.\n"
 
-# Determine advice based on the plant type
-if plant_type == "flower":
-    advice += "Use fertiliser to encourage blooms."
-elif plant_type == "vegetable":
-    advice += "Keep an eye out for pests!"
-else:
-    advice += "No advice for this type of plant."
+def main():
+    # Normalize input so matching still works with extra spaces or capitals.
+    season = input("Enter the season: ").strip().lower()
+    plant_type = input("Enter the plant type: ").strip().lower()
 
-# Print the generated advice
-print(advice)
+    advice = [
+        get_season_advice(season),
+        get_plant_advice(plant_type),
+    ]
 
-# TODO: Examples of possible features to add:
-# - Add detailed comments explaining each block of code.
-# - Refactor the code into functions for better readability and modularity.
-# - Store advice in a dictionary for multiple plants and seasons.
-# - Recommend plants based on the entered season.
+    print("\n".join(advice))
+
+
+if __name__ == "__main__":
+    main()
